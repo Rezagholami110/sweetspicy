@@ -1,0 +1,432 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);position:sticky;top:0;z-index:100}
+.logo{font-size:18px;font-weight:500;letter-spacing:-0.3px;cursor:pointer}
+.logo span{color:#D85A30}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:14px;color:var(--color-text-secondary);cursor:pointer;text-decoration:none;transition:color 0.15s}
+.nav-links a:hover{color:var(--color-text-primary)}
+.nav-cta{background:#D85A30;color:#fff;border:none;padding:8px 18px;border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans)}
+.nav-cta:hover{background:#993C1D}
+.page{display:none;animation:fadeIn 0.2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero */
+.hero{padding:5rem 2rem 4rem;text-align:center;max-width:780px;margin:0 auto}
+.hero-badge{display:inline-block;background:#FAECE7;color:#993C1D;font-size:12px;padding:4px 14px;border-radius:20px;margin-bottom:1.5rem;font-weight:500}
+.hero h1{font-size:42px;font-weight:500;line-height:1.2;margin-bottom:1.25rem;letter-spacing:-0.5px}
+.hero h1 em{font-style:normal;color:#D85A30}
+.hero p{font-size:17px;color:var(--color-text-secondary);line-height:1.7;max-width:560px;margin:0 auto 2rem}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#D85A30;color:#fff;border:none;padding:13px 28px;border-radius:var(--border-radius-md);font-size:15px;cursor:pointer;font-family:var(--font-sans)}
+.btn-primary:hover{background:#993C1D}
+.btn-outline{background:transparent;color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);padding:13px 28px;border-radius:var(--border-radius-md);font-size:15px;cursor:pointer;font-family:var(--font-sans)}
+.btn-outline:hover{background:var(--color-background-secondary)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--color-border-tertiary);border-top:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.stat{background:var(--color-background-primary);padding:2rem;text-align:center}
+.stat-num{font-size:28px;font-weight:500;color:#D85A30;margin-bottom:6px}
+.stat-label{font-size:13px;color:var(--color-text-secondary)}
+
+/* Section */
+.section{padding:4rem 2rem;max-width:1080px;margin:0 auto}
+.section-label{font-size:12px;font-weight:500;color:#D85A30;letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-size:28px;font-weight:500;margin-bottom:1rem}
+.section-sub{font-size:16px;color:var(--color-text-secondary);line-height:1.7;max-width:560px;margin-bottom:2.5rem}
+
+/* Category cards */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.cat-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:2rem;background:var(--color-background-primary);cursor:pointer;transition:border-color 0.15s}
+.cat-card:hover{border-color:var(--color-border-primary)}
+.cat-icon{width:44px;height:44px;border-radius:var(--border-radius-md);background:#FAECE7;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1.25rem}
+.cat-card h3{font-size:16px;font-weight:500;margin-bottom:8px}
+.cat-card p{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:1rem}
+.cat-link{font-size:13px;color:#D85A30;cursor:pointer}
+
+/* USP strip */
+.usp-strip{background:var(--color-background-secondary);border-top:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary);padding:3rem 2rem}
+.usp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:1080px;margin:0 auto}
+.usp-item h4{font-size:15px;font-weight:500;margin-bottom:6px}
+.usp-item p{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+
+/* Products page */
+.filter-bar{display:flex;gap:10px;margin-bottom:2rem;flex-wrap:wrap}
+.filter-btn{background:transparent;border:0.5px solid var(--color-border-secondary);padding:7px 16px;border-radius:20px;font-size:14px;cursor:pointer;font-family:var(--font-sans);color:var(--color-text-secondary)}
+.filter-btn.active{background:#D85A30;color:#fff;border-color:#D85A30}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.prod-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);overflow:hidden;cursor:pointer;transition:border-color 0.15s}
+.prod-card:hover{border-color:#D85A30}
+.prod-img{height:130px;background:linear-gradient(135deg,#FAECE7 0%,#F5C4B3 100%);display:flex;align-items:center;justify-content:center;font-size:36px}
+.prod-body{padding:1rem}
+.prod-cat{font-size:11px;font-weight:500;color:#993C1D;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px}
+.prod-name{font-size:15px;font-weight:500;margin-bottom:6px}
+.prod-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:10px}
+.prod-brix{font-size:12px;color:var(--color-text-tertiary)}
+
+/* Product detail */
+.detail-back{font-size:14px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:6px}
+.detail-back:hover{color:var(--color-text-primary)}
+.detail-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start}
+.detail-img{border-radius:var(--border-radius-lg);background:linear-gradient(135deg,#FAECE7 0%,#F5C4B3 100%);height:300px;display:flex;align-items:center;justify-content:center;font-size:72px}
+.detail-cat{font-size:12px;font-weight:500;color:#993C1D;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px}
+.detail-title{font-size:26px;font-weight:500;margin-bottom:12px}
+.detail-desc{font-size:15px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:2rem}
+.spec-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:2rem}
+.spec-table tr{border-bottom:0.5px solid var(--color-border-tertiary)}
+.spec-table td{padding:10px 0;vertical-align:top}
+.spec-table td:first-child{color:var(--color-text-secondary);width:40%}
+.spec-table td:last-child{font-weight:500}
+.apps-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
+.app-tag{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:5px 12px;font-size:13px;color:var(--color-text-secondary)}
+.inquiry-box{background:#FAECE7;border-radius:var(--border-radius-lg);padding:1.5rem}
+.inquiry-box h4{font-size:15px;font-weight:500;margin-bottom:8px}
+.inquiry-box p{font-size:13px;color:#712B13;line-height:1.5;margin-bottom:1rem}
+
+/* About */
+.about-hero{background:var(--color-background-secondary);padding:4rem 2rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.about-body{max-width:760px;margin:0 auto}
+.about-body p{font-size:16px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:1.25rem}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:2.5rem}
+.about-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;background:var(--color-background-primary)}
+.about-card h4{font-size:15px;font-weight:500;margin-bottom:6px}
+.about-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.markets{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.market-tag{background:#FAECE7;color:#712B13;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:500}
+
+/* FAQ */
+.faq-list{max-width:720px}
+.faq-item{border-bottom:0.5px solid var(--color-border-tertiary);padding:1.25rem 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;gap:1rem}
+.faq-arrow{font-size:18px;color:var(--color-text-secondary);flex-shrink:0;transition:transform 0.2s}
+.faq-arrow.open{transform:rotate(180deg)}
+.faq-a{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-top:10px;display:none}
+.faq-a.open{display:block}
+
+/* Contact */
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+.contact-info h3{font-size:20px;font-weight:500;margin-bottom:1rem}
+.contact-info p{font-size:15px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.5rem}
+.contact-detail{display:flex;flex-direction:column;gap:12px;margin-bottom:2rem}
+.c-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--color-text-secondary)}
+.c-icon{width:32px;height:32px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.regions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-note{font-size:12px;color:var(--color-text-tertiary);margin-top:1.5rem;line-height:1.6}
+.success-msg{display:none;background:var(--color-background-success);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:1rem;font-size:14px;color:var(--color-text-success);margin-top:1rem}
+
+/* Footer */
+footer{border-top:0.5px solid var(--color-border-tertiary);padding:2rem;margin-top:4rem;text-align:center;font-size:13px;color:var(--color-text-tertiary)}
+.mobile-warn{display:none}
+@media(max-width:640px){
+  .detail-layout,.contact-layout{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  nav{padding:0 1rem}
+  .section{padding:2.5rem 1rem}
+  .nav-links{display:none}
+}
+</style>
+
+<h2 class="sr-only">Sweet & Spicy — B2B Export Website Prototype</h2>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">Sweet <span>&</span> Spicy</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('products')">Products</a>
+    <a onclick="showPage('about')">About Us</a>
+    <a onclick="showPage('faq')">FAQ</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="showPage('contact')">Request a Quote</button>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">B2B Export Supplier — Syrups & Fruit Purees</div>
+    <h1>Premium Food Products for <em>Global Markets</em></h1>
+    <p>Sweet & Spicy supplies high-quality syrups and fruit purees to importers, distributors, HoReCa, and industrial buyers worldwide. Reliable sourcing. Competitive terms. Export-ready documentation.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('contact')">Request Price List</button>
+      <button class="btn-outline" onclick="showPage('products')">Browse Products</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Product SKUs</div></div>
+    <div class="stat"><div class="stat-num">L/C</div><div class="stat-label">Payment accepted</div></div>
+    <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Export regions</div></div>
+    <div class="stat"><div class="stat-num">Halal</div><div class="stat-label">Certified</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Our Products</div>
+    <div class="section-title">Two core categories for every application</div>
+    <div class="section-sub">Whether you're supplying the beverage industry, catering operations, or industrial food production, our range covers both categories with full technical documentation.</div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="showPage('products')">
+        <div class="cat-icon">🍬</div>
+        <h3>Syrups</h3>
+        <p>Flavored syrups for coffee, beverages, cocktails, and confectionery. Available in multiple Brix levels and packaging formats.</p>
+        <span class="cat-link">View syrups →</span>
+      </div>
+      <div class="cat-card" onclick="showPage('products')">
+        <div class="cat-icon">🍑</div>
+        <h3>Fruit Purees</h3>
+        <p>Single-origin and blended fruit purees for industrial and HoReCa use. Consistent Brix, long shelf life, bulk packaging available.</p>
+        <span class="cat-link">View purees →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="usp-strip">
+    <div class="usp-grid">
+      <div class="usp-item">
+        <h4>Export documentation</h4>
+        <p>Certificate of Origin, COA, Halal Certificate, and TDS provided with every shipment.</p>
+      </div>
+      <div class="usp-item">
+        <h4>Flexible lead times</h4>
+        <p>Ready stock available on select SKUs. Ongoing production for additional quantities. Supply-capable across volumes.</p>
+      </div>
+      <div class="usp-item">
+        <h4>Letter of Credit accepted</h4>
+        <p>All transactions settled via L/C, ensuring security for both buyer and supplier.</p>
+      </div>
+      <div class="usp-item">
+        <h4>B2B focused</h4>
+        <p>Minimum order quantities designed for importers, distributors, and food manufacturers — not retail.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="text-align:center">
+    <div class="section-label">Ready to source?</div>
+    <div class="section-title" style="max-width:500px;margin:0 auto 1rem">Get your quotation in 24 hours</div>
+    <p style="color:var(--color-text-secondary);font-size:16px;margin-bottom:1.5rem">Send us your product requirements, target volume, and destination. We'll respond with pricing and availability within one business day.</p>
+    <button class="btn-primary" onclick="showPage('contact')">Submit an Inquiry</button>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved. — Export inquiries: trade@sweetandspicy.com</footer>
+</div>
+
+<!-- PRODUCTS -->
+<div id="page-products" class="page">
+  <div class="section">
+    <div class="section-label">Product Catalogue</div>
+    <div class="section-title">Syrups & Fruit Purees</div>
+    <div class="section-sub">All products are available for export with full technical documentation. Click a product for full specifications.</div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">All products</button>
+      <button class="filter-btn" onclick="filterProducts('syrup',this)">Syrups</button>
+      <button class="filter-btn" onclick="filterProducts('puree',this)">Fruit purees</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved.</footer>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div id="page-detail" class="page">
+  <div class="section">
+    <span class="detail-back" onclick="showPage('products')">← Back to products</span>
+    <div class="detail-layout" id="detail-content"></div>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved.</footer>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div style="max-width:1080px;margin:0 auto">
+      <div class="section-label">About Sweet & Spicy</div>
+      <div style="font-size:32px;font-weight:500;max-width:600px;line-height:1.3">A reliable export partner for food products worldwide</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="about-body">
+      <p>Sweet & Spicy is a B2B food export company specializing in premium syrups and fruit purees for the global market. We work directly with established producers to bring consistent, high-quality products to importers, distributors, HoReCa buyers, and industrial clients across multiple continents.</p>
+      <p>Our supply structure is built around reliability. We maintain ready stock on key SKUs and operate alongside ongoing production cycles to fulfill large-volume orders. Every product we supply is backed by full export documentation and quality certifications.</p>
+      <p>We understand that international buyers require more than a product catalog — they need a partner that respects timelines, communicates clearly, and delivers on commitments. That is how Sweet & Spicy operates.</p>
+      <div class="about-grid">
+        <div class="about-card"><h4>Supply capability</h4><p>Ready stock available on selected SKUs. Additional volume under active production. Scalable for growing order sizes.</p></div>
+        <div class="about-card"><h4>Quality certifications</h4><p>All products supplied with COA, Certificate of Origin, Halal Certificate, and TDS where applicable.</p></div>
+        <div class="about-card"><h4>Payment terms</h4><p>Letter of Credit (L/C) accepted as the primary payment method, ensuring full security for both parties.</p></div>
+        <div class="about-card"><h4>Target clients</h4><p>Importers, regional distributors, HoReCa chains, beverage manufacturers, and industrial food processors.</p></div>
+      </div>
+      <div style="margin-top:2.5rem">
+        <div class="section-label">Export markets</div>
+        <div class="markets">
+          <span class="market-tag">Middle East</span>
+          <span class="market-tag">Central Asia</span>
+          <span class="market-tag">Eastern Europe</span>
+          <span class="market-tag">Southeast Asia</span>
+          <span class="market-tag">North Africa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved.</footer>
+</div>
+
+<!-- FAQ -->
+<div id="page-faq" class="page">
+  <div class="section">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Frequently asked questions</div>
+    <div class="section-sub">Common questions from importers and distributors. If your question isn't here, contact us directly.</div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved.</footer>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="section">
+    <div class="section-label">Contact & Inquiries</div>
+    <div class="section-title">Request a quotation</div>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p>Fill out the form and our export team will respond within one business day with pricing, availability, and documentation details.</p>
+        <div class="contact-detail">
+          <div class="c-item"><div class="c-icon">✉</div>trade@sweetandspicy.com</div>
+          <div class="c-item"><div class="c-icon">📱</div>Available via WhatsApp on request</div>
+          <div class="c-item"><div class="c-icon">🕐</div>Response within 1 business day</div>
+        </div>
+        <div class="section-label" style="margin-bottom:10px">Export regions we serve</div>
+        <div class="regions">
+          <span class="market-tag">Middle East</span>
+          <span class="market-tag">Central Asia</span>
+          <span class="market-tag">Eastern Europe</span>
+          <span class="market-tag">Southeast Asia</span>
+          <span class="market-tag">North Africa</span>
+        </div>
+      </div>
+      <div>
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.75rem;background:var(--color-background-primary)">
+          <div class="form-group"><label>Company name *</label><input type="text" placeholder="Your company name"></div>
+          <div class="form-group"><label>Contact name *</label><input type="text" placeholder="Your full name"></div>
+          <div class="form-group"><label>Email address *</label><input type="email" placeholder="trade@yourcompany.com"></div>
+          <div class="form-group"><label>Country / Region</label><input type="text" placeholder="e.g. UAE, Kazakhstan, Indonesia"></div>
+          <div class="form-group"><label>Product interest</label>
+            <select><option value="">Select category</option><option>Syrups</option><option>Fruit Purees</option><option>Both</option></select>
+          </div>
+          <div class="form-group"><label>Estimated volume / order size</label><input type="text" placeholder="e.g. 5 MT per month"></div>
+          <div class="form-group"><label>Message / specific requirements</label><textarea placeholder="Describe your requirements, target products, delivery terms, or any questions..."></textarea></div>
+          <button class="btn-primary" style="width:100%;padding:14px" onclick="submitForm()">Submit inquiry</button>
+          <div class="form-note">By submitting this form you agree to be contacted by Sweet & Spicy's export team. Payment via Letter of Credit (L/C) only.</div>
+          <div class="success-msg" id="success-msg">✓ Your inquiry has been received. Our export team will respond within one business day.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2025 Sweet & Spicy. All rights reserved.</footer>
+</div>
+
+<script>
+const products=[
+  {id:1,cat:'syrup',icon:'🍓',name:'Strawberry Syrup',desc:'Premium flavored syrup with natural strawberry profile.',brix:'65°Bx',shelf:'24 months',pack:'750ml glass / 5L PET / 20L drum',moq:'500 units',ing:'Sugar, water, strawberry extract, citric acid, natural flavors',apps:['Coffee shops','Cocktail bars','Beverages','Desserts']},
+  {id:2,cat:'syrup',icon:'🌹',name:'Rose Syrup',desc:'Delicate floral syrup ideal for specialty beverages and confectionery.',brix:'63°Bx',shelf:'24 months',pack:'750ml glass / 5L PET',moq:'500 units',ing:'Sugar, water, rose extract, citric acid, natural flavors',apps:['Specialty coffee','Cocktails','Pastry','Beverages']},
+  {id:3,cat:'syrup',icon:'🍋',name:'Lemon Syrup',desc:'Bright citrus syrup for lemonades, iced teas, and cocktails.',brix:'64°Bx',shelf:'24 months',pack:'750ml glass / 5L PET / 20L drum',moq:'500 units',ing:'Sugar, water, lemon juice concentrate, citric acid',apps:['Lemonade','Iced tea','Cocktails','Food production']},
+  {id:4,cat:'syrup',icon:'🌿',name:'Mint Syrup',desc:'Fresh mint flavored syrup, perfect for mojito bases and cold beverages.',brix:'64°Bx',shelf:'24 months',pack:'750ml glass / 5L PET',moq:'500 units',ing:'Sugar, water, mint extract, citric acid, natural flavors',apps:['Mojito','Cold brew','Cocktails','Beverages']},
+  {id:5,cat:'syrup',icon:'🍫',name:'Caramel Syrup',desc:'Rich caramel syrup for coffee drinks, desserts, and bakery applications.',brix:'68°Bx',shelf:'24 months',pack:'750ml glass / 5L PET / 20L drum',moq:'500 units',ing:'Sugar, water, caramel flavoring, natural colors',apps:['Coffee','Desserts','Bakery','Ice cream']},
+  {id:6,cat:'puree',icon:'🥭',name:'Mango Puree',desc:'Single-origin mango puree with consistent Brix. Ideal for beverages and industrial use.',brix:'14–16°Bx',shelf:'18 months (frozen) / 12 months (aseptic)',pack:'1kg pouch / 10kg bag-in-box / 200kg drum',moq:'1 MT',ing:'100% mango, no additives',apps:['Juice production','Smoothies','Ice cream','Bakery']},
+  {id:7,cat:'puree',icon:'🍓',name:'Strawberry Puree',desc:'Bright, natural strawberry puree for food manufacturing and HoReCa.',brix:'7–9°Bx',shelf:'18 months (frozen)',pack:'1kg pouch / 10kg bag-in-box',moq:'1 MT',ing:'100% strawberry, no additives',apps:['Smoothies','Desserts','Sauces','Ice cream']},
+  {id:8,cat:'puree',icon:'🍑',name:'Peach Puree',desc:'Smooth peach puree for industrial beverage and confectionery production.',brix:'10–12°Bx',shelf:'18 months (frozen)',pack:'1kg pouch / 10kg bag-in-box / 200kg drum',moq:'1 MT',ing:'100% peach, no additives',apps:['Beverages','Jam','Dairy','Bakery']},
+];
+
+const faqs=[
+  {q:'What is the minimum order quantity (MOQ)?',a:'MOQ varies by product category. For syrups, the minimum is typically 500 units per SKU. For fruit purees, the minimum is 1 metric ton. Combined orders across multiple SKUs may qualify for adjusted MOQ terms. Contact us to discuss your specific requirements.'},
+  {q:'What are the accepted payment terms?',a:'Sweet & Spicy accepts payment via Letter of Credit (L/C) only. This applies to all export transactions and ensures full security and transparency for both parties. We do not currently accept advance payment (TT) or open account terms.'},
+  {q:'What is the typical delivery / lead time?',a:'Lead time depends on product availability. Products in ready stock can be prepared for shipment within 7–14 business days. Products requiring production have a lead time of 4–8 weeks. We will confirm exact timelines at the time of order confirmation.'},
+  {q:'What export documents are provided?',a:'Standard export documentation includes: Certificate of Origin, Certificate of Analysis (COA), Halal Certificate, and Technical Data Sheet (TDS) where applicable. Additional documentation can be provided upon request.'},
+  {q:'Is the product Halal certified?',a:'Yes. Our product range carries a valid Halal Certificate, making them suitable for supply to markets in the Middle East, Southeast Asia, and other regions with Halal requirements.'},
+  {q:'What packaging formats are available?',a:'Syrups are available in 750ml glass bottles, 5L PET containers, and 20L drums. Fruit purees are available in 1kg pouches, 10kg bag-in-box, and 200kg drums. Custom packaging or private label options can be discussed for sufficient volumes.'},
+  {q:'Can you supply on a private label basis?',a:'Private label options are available for sufficient order volumes. Please specify your requirements in your inquiry and our team will advise on feasibility and lead time.'},
+  {q:'What markets do you currently export to?',a:'We currently serve buyers in the Middle East, Central Asia, Eastern Europe, Southeast Asia, and North Africa. If your market is not listed, contact us — we evaluate new regions on a case-by-case basis.'},
+];
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function renderProducts(cat){
+  const grid=document.getElementById('products-grid');
+  const filtered=cat==='all'?products:products.filter(p=>p.cat===cat);
+  grid.innerHTML=filtered.map(p=>`
+    <div class="prod-card" onclick="showDetail(${p.id})">
+      <div class="prod-img">${p.icon}</div>
+      <div class="prod-body">
+        <div class="prod-cat">${p.cat==='syrup'?'Syrup':'Fruit puree'}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-brix">Brix: ${p.brix} &nbsp;|&nbsp; Shelf life: ${p.shelf}</div>
+      </div>
+    </div>`).join('');
+}
+
+function showDetail(id){
+  const p=products.find(x=>x.id===id);
+  document.getElementById('detail-content').innerHTML=`
+    <div>
+      <div class="detail-img">${p.icon}</div>
+    </div>
+    <div>
+      <div class="detail-cat">${p.cat==='syrup'?'Syrup':'Fruit puree'}</div>
+      <div class="detail-title">${p.name}</div>
+      <div class="detail-desc">${p.desc}</div>
+      <table class="spec-table">
+        <tr><td>Brix level</td><td>${p.brix}</td></tr>
+        <tr><td>Shelf life</td><td>${p.shelf}</td></tr>
+        <tr><td>Packaging formats</td><td>${p.pack}</td></tr>
+        <tr><td>MOQ</td><td>${p.moq}</td></tr>
+        <tr><td>Ingredients</td><td>${p.ing}</td></tr>
+      </table>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px">Applications</div>
+      <div class="apps-list">${p.apps.map(a=>`<span class="app-tag">${a}</span>`).join('')}</div>
+      <div class="inquiry-box">
+        <h4>Interested in this product?</h4>
+        <p>Submit an inquiry with your target volume and destination market. Our export team will respond within one business day with pricing and availability.</p>
+        <button class="btn-primary" onclick="showPage('contact')">Request a quote ↗</button>
+      </div>
+    </div>`;
+  showPage('detail');
+}
+
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item" onclick="toggleFAQ(${i})">
+      <div class="faq-q">${f.q}<span class="faq-arrow" id="arr-${i}">›</span></div>
+      <div class="faq-a" id="faq-${i}">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFAQ(i){
+  const a=document.getElementById('faq-'+i);
+  const arr=document.getElementById('arr-'+i);
+  const open=a.classList.toggle('open');
+  arr.classList.toggle('open',open);
+  arr.textContent=open?'‹':'›';
+}
+
+function submitForm(){
+  document.getElementById('success-msg').style.display='block';
+}
+
+renderProducts('all');
+renderFAQ();
+</script>
